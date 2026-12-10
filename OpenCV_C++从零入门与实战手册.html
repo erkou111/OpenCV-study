@@ -687,10 +687,9 @@ int main(int argc, char** argv) {
 <tr><td>画面显示了其他 ID</td><td>先只对准 <code>tag2.png</code> 一张。检测到多个标签时，状态栏显示检测列表里的第一个 ID，可以对照每个标签旁边的边框和编号。</td></tr>
 </tbody></table></div>
 <h4 id="project-seven-selected-qa">项目七 精选提问与回答</h4>
-<p><strong>为什么要留白边？</strong> 白边让摄像头更容易区分标签的黑色外框与屏幕或背景。手机显示时，把白边一起保留。</p>
-<p><strong>为什么同一个检测结果有 ID 和角点？</strong> ID 回答“是哪张标签”，四个角点回答“它在图像里哪里”。这个实验用角点在画面中画框。</p>
-<p><strong>为什么代码里有两套检测写法？</strong> 较早的 OpenCV 4.x 使用 <code>cv::aruco::detectMarkers</code>，较新的版本使用 <code>ArucoDetector::detectMarkers</code>。两套调用在本例都返回编号和对应角点。<a href="https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html">OpenCV 官方接口教程</a></p>
-</section><h2 id="s27">19 从练习程序到小型工程</h2><p>进阶。先能在单文件里解释每一步，再拆文件。常见结构：main.cpp 负责参数与输入；detector.hpp 声明接口；detector.cpp 实现处理；config.yml 保存阈值；output 保存结果。不要一上来就堆很多抽象类。</p><div class="code-wrap"><span class="language">cpp</span><button class="copy" type="button">复制代码</button><pre><code>// 接口片段，放在头文件，具体实现另写
+<div id="project-seven-qa-text"><p><strong>ArUco 是什么？</strong> ArUco 是一种黑白方形标签。OpenCV 把生成和识别方形标签的相关工具放在 <code>cv::aruco</code> 里，这些工具也支持 AprilTag。项目七用 <code>DICT_APRILTAG_36h11</code> 选中 <code>tag36h11</code> 这套 AprilTag 图案。生成时选 ID 为 2 的图案，识别时用同一套图案读出 ID 和四个角点。</p>
+<p><strong><code>std::stoi</code> 是什么？</strong> 它是 C++ 的字符串转整数函数，名字可以记成 <em>string to int</em>。终端里输入 <code>./07_apriltag 1</code> 时，程序拿到的参数是文字 <code>"1"</code>，<code>std::stoi</code> 把它变成整数 <code>1</code>，用来选择 1 号摄像头。源码里的 <code>&amp;parsed</code> 让函数记下成功读了多少个字符，因此可以拒绝 <code>1abc</code> 这类只读了一部分的参数。如果文字根本读不出整数，例如 <code>abc</code>，函数会抛出异常，由末尾的 <code>catch</code> 处理。</p>
+</div></section><h2 id="s27">19 从练习程序到小型工程</h2><p>进阶。先能在单文件里解释每一步，再拆文件。常见结构：main.cpp 负责参数与输入；detector.hpp 声明接口；detector.cpp 实现处理；config.yml 保存阈值；output 保存结果。不要一上来就堆很多抽象类。</p><div class="code-wrap"><span class="language">cpp</span><button class="copy" type="button">复制代码</button><pre><code>// 接口片段，放在头文件，具体实现另写
 struct Detection {
     cv::Rect box;
     cv::Point2f center;
@@ -718,7 +717,14 @@ const markerColors = new Set([
 ]);
 const markerRecoveryKey = markerStorageKey + ':before-intro-recovery';
 const markerText = markerContent.textContent;
-const markerLayout = 'with-project-seven';
+const markerLayout = 'with-project-seven-qa';
+const projectSevenQa = document.getElementById('project-seven-qa-text');
+const beforeProjectSevenQa = document.createRange();
+beforeProjectSevenQa.selectNodeContents(markerContent);
+beforeProjectSevenQa.setEndBefore(projectSevenQa);
+const projectSevenQaOffset = beforeProjectSevenQa.toString().length;
+const oldProjectSevenQaEnd = projectSevenQaOffset + 240;
+const projectSevenQaChange = projectSevenQa.textContent.length - 240;
 const markerAdditions = ['project-six-notes', 'project-seven-notes'].map(id => {
   const section = document.getElementById(id);
   const before = document.createRange();
@@ -764,6 +770,18 @@ function locateMarker(mark) {
   return found === -1 ? null : {...mark,start:found,end:found + mark.quote.length};
 }
 function locateStoredMarkers(mark) {
+  if (mark.layout === 'with-project-seven') {
+    let position;
+    if (mark.end <= projectSevenQaOffset) position = {...mark, layout:markerLayout};
+    else if (mark.start >= oldProjectSevenQaEnd) {
+      position = {...mark, start:mark.start + projectSevenQaChange,
+        end:mark.end + projectSevenQaChange, layout:markerLayout};
+    }
+    if (position && (!mark.quote || markerText.slice(position.start, position.end) === mark.quote))
+      return [mark.quote ? withMarkerText(position) : position];
+    const located = mark.quote ? locateMarker(mark) : null;
+    return located ? [withMarkerText(located)] : [];
+  }
   const previous = markerLayouts.get(mark.layout);
   if (!previous || (mark.quote && (
     previous.previousText.slice(mark.start, mark.end) !== mark.quote ||
