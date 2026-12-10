@@ -31,7 +31,7 @@ main.marker-preview::selection,main.marker-preview ::selection{background:transp
 #marker-paint{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:multiply}
 .marker-band{position:absolute}
 @media(max-width:520px){#highlight-toolbar{gap:5px;padding:7px}#highlight-toolbar .marker-label{display:none}#highlight-toolbar .marker-action{padding:4px 5px;font-size:12px}}
-@media print{#highlight-toolbar,.marker-band[data-preview]{display:none!important}.marker-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}#marker-paint{mix-blend-mode:normal}}</style></head><body><div class="progress"></div><nav aria-label="学习手册目录"><strong>OpenCV C++ 学习手册</strong><p>C++ 基础 · 25 章 · 6 个完整示例<br>C++17 · OpenCV 4.x<br>点击章节标题跳转，点击箭头展开或收起下级目录<br>选中正文后点击色块即可标记，标记仅保存在当前浏览器</p><button class="print" onclick="window.print()">打印或另存 PDF</button><button class="toc-master" type="button" aria-expanded="false">展开全部目录</button><ul class="toc-tree"><li><details data-toc-id="cpp-knowledge-map"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="false" aria-label="展开下级目录">▸</button><a data-toc-level="1" href="#cpp-knowledge-map">C++ 基础 使用 OpenCV 最常见的知识</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-1">1. 变量和数据类型</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-2">2. 函数和参数</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-3">3. 条件判断 if</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-4">4. 循环 for 和 while</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-5">5. 容器 std::vector</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-6">6. 引用 &amp; 和只读 const</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-7">7. 类、对象和成员</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-8">8. 常见 OpenCV 小类型</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-9">9. 头文件和命名空间</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-10">10. 字符串、路径和终端输入输出</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-11">11. 返回值、错误检查和异常</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-12">12. 编译、链接和 CMake</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-order">建议学习顺序</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s2">01 怎样使用这份手册</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s3">02 OpenCV 和 C++ 各自负责什么</a></div></li><li><details data-toc-id="s4"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s4">03 环境搭建和第一个工程</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-build">补充 为什么这个小程序也要编译</a></div></li></ul></details></li><li><details data-toc-id="s5"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s5">04 头文件和命名空间</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-namespace">补充 有头文件为什么还要写 cv</a></div></li></ul></details></li><li><details data-toc-id="s6"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s6">05 看懂 C++ 示例需要的语法</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-parameters">补充 参数为什么长得不一样</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-cpp-syntax">补充 括号 点号 容器和循环</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s7">06 Mat 图片容器和内存</a></div></li><li><details data-toc-id="s8"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s8">07 颜色 灰度和通道</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-gray">补充 用一个像素理解灰度图</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-read-pixel">补充 怎样知道转换后的精确数值</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s9">08 读写 显示和路径</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s10">09 裁剪 缩放和几何变换</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s11">10 滤波和边缘</a></div></li><li><details data-toc-id="s12"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s12">11 阈值 分割和掩膜</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-threshold">补充 二值化就是给每个格子判一次门槛</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s13">12 腐蚀 膨胀和形态学</a></div></li><li><details data-toc-id="s14"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s14">13 轮廓 画框 面积和中心</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-bound">补充 轮廓和 boundingRect 到底是什么</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s15">14 摄像头 视频和交互</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s16">15 特征 模板 光流和跟踪</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s17">16 相机标定 PnP 和坐标系</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s18">17 DNN 模型部署和其他模块地图</a></div></li><li><details data-toc-id="s19"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s19">18 六个完整实战项目</a></summary><ul><li><details data-toc-id="s20"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s20">项目 1 从画图到轮廓画框</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-one">项目一问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-troubles">项目一常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-selected-qa">项目一 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s21"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s21">项目 2 红色目标检测和中心输出</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-two">项目二问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-two-troubles">项目二常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-two-selected-qa">项目二 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s22"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s22">项目 3 透视矫正平面</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-three">项目三问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-three-troubles">项目三常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-three-selected-qa">项目三 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s23"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s23">项目 4 视频逐帧边缘检测</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-four">项目四问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-four-troubles">项目四常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-four-selected-qa">项目四 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s24"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s24">项目 5 合成 PnP 位姿恢复</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-five">项目五问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-five-troubles">项目五常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-five-selected-qa">项目五 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s25"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="false" aria-label="展开下级目录">▸</button><a data-toc-level="2" href="#s25">项目 6 真实图片基础工具</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-six">项目六问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-six-troubles">项目六常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-six-selected-qa">项目六 精选提问与回答</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#s26">项目公共构建配置</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s27">19 从练习程序到小型工程</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s28">20 调试与性能</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s29">21 常见报错与处理办法</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s30">22 API 速查与新旧写法</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s31">23 项目升级路线和验收清单</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s32">24 学习安排与自测</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s33">25 官方资料与核查边界</a></div></li></ul></nav><main><aside aria-label="阅读说明"><p><strong>作者</strong>　<a href="https://github.com/erkou111">GitHub @erkou111</a>。本手册由 erkou111 编写和维护。<a href="https://github.com/erkou111/OpenCV-study">查看 GitHub 仓库 erkou111/OpenCV-study</a>。</p><p><strong>关于这份手册</strong>　文中的提问、问答和部分代码注释，整理自作者自学 C++ 和 OpenCV 时遇到的疑问与调试记录。相关内容保留了当时容易卡住的地方，方便读者跟着代码一起理解。</p><p><strong>使用目录</strong>　点击左侧目录中的章节标题，即可跳到对应章节。点击标题旁的箭头，可以展开或收起下级目录。</p><p><strong>使用荧光笔</strong></p><ol><li><strong>添加标记</strong>　用鼠标拖选正文中的文字，松开后会出现荧光笔工具栏。点击黄色、绿色、粉色或蓝色色块即可标记。不想标记时，点一下正文空白处取消选中。</li><li><strong>更换颜色</strong>　重新选中已经标记的文字，再点另一种颜色。新颜色只覆盖这次选中的范围。</li><li><strong>清除标记</strong>　重新选中要擦掉的文字，然后点“清除选中”。要清空整本手册的标记，先选中任意一段正文以打开工具栏，再点“清除全部”。这会立即清空本页的所有标记。</li></ol><p>标记保存在当前设备的浏览器中。请用同一浏览器、同一用户配置和同一文件路径重新打开手册。标记不会写入 HTML 或上传到 GitHub，其他读者看不到你的标记。</p><p><strong>旧标记错位时</strong>　用平时阅读的浏览器刷新原路径下的本地 HTML。在手册开头点击“预览旧版标记校准”，再到原来标过的段落检查位置。确认对齐后点“保存校准”。如果仍然错位，点“取消校准预览”，原标记会保留。保存后可以点“撤销校准”，恢复到校准前的标记状态。 校准入口只会在浏览器保存了可校准的旧标记时出现。</p><p id="marker-recovery" hidden><button type="button" id="marker-preview-recovery">预览旧版标记校准</button> <button type="button" id="marker-apply-recovery" hidden>保存校准</button> <button type="button" id="marker-undo-recovery" hidden>撤销校准</button> <span id="marker-recovery-status" role="status"></span></p></aside><div id="manual-content"><p style="font-size:13px;color:#65717c">本地更新标记：目录支持展开收起 一二级加粗</p><h1 id="s1">OpenCV C++ 从零入门与实战手册</h1><p id="manual-introduction">本手册适合正在学习 C++ 和 OpenCV 的初学者。先学会处理一张图片，再学会处理连续的视频，最后接触定位、跟踪和模型部署。无需先学 Python。若你已经学到 C++ 的类，并完成了画图、灰度化、二值化和轮廓描边，可以从第 4 章复习，再进入第 10 章。</p><p>版本说明：正文使用现代 C++ 接口，以 C++17 与 OpenCV 4.x 为基线。示例在本机 OpenCV 4.10.0 编译验证；官方在线 4.x 文档核查时指向 4.13.0。本文不是逐项罗列全部 API 的参考手册，而是覆盖常用模块的学习地图、入门教程和工程速查。可选模块及不同版本的接口需要按本机文档核对。整理日期 2026 年 11 月 17 日。基础问答、项目一讲解与项目二精选问答更新于 2026 年 12 月 3 日。</p><p>本文件是离线 HTML 文档，可在浏览器打开，使用左侧目录和 Ctrl+F 查找；Ctrl+P 可自行打印或另存为 PDF。配套 examples 文件夹含六个完整 C++ 程序。标注“片段”的代码必须放进有变量定义的程序中，不能单独直接运行。</p><h2 id="cpp-knowledge-map">C++ 基础 使用 OpenCV 最常见的知识</h2><p>这一章放在 OpenCV 内容前面，先认识读代码最常遇到的 C++ 工具。OpenCV 提供图像处理功能；C++ 负责保存数据、组织步骤、循环处理结果和检查错误。</p><h3 id="cpp-basic-1">1. 变量和数据类型</h3><p>变量像有名字的储物格，类型说明里面装什么。OpenCV 常用 cv::Mat 存图片，int 存坐标或阈值，double/float 存小数，bool 存成败，std::string 存路径或文字。</p><div class="code-wrap"><span class="language">C++</span><button class="copy" type="button">复制代码</button><pre><code>int frameCount = 0;
+@media print{#highlight-toolbar,.marker-band[data-preview]{display:none!important}.marker-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}#marker-paint{mix-blend-mode:normal}}</style></head><body><div class="progress"></div><nav aria-label="学习手册目录"><strong>OpenCV C++ 学习手册</strong><p>C++ 基础 · 25 章 · 7 个完整示例<br>C++17 · OpenCV 4.x<br>点击章节标题跳转，点击箭头展开或收起下级目录<br>选中正文后点击色块即可标记，标记仅保存在当前浏览器</p><button class="print" onclick="window.print()">打印或另存 PDF</button><button class="toc-master" type="button" aria-expanded="false">展开全部目录</button><ul class="toc-tree"><li><details data-toc-id="cpp-knowledge-map"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="false" aria-label="展开下级目录">▸</button><a data-toc-level="1" href="#cpp-knowledge-map">C++ 基础 使用 OpenCV 最常见的知识</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-1">1. 变量和数据类型</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-2">2. 函数和参数</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-3">3. 条件判断 if</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-4">4. 循环 for 和 while</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-5">5. 容器 std::vector</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-6">6. 引用 &amp; 和只读 const</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-7">7. 类、对象和成员</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-8">8. 常见 OpenCV 小类型</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-9">9. 头文件和命名空间</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-10">10. 字符串、路径和终端输入输出</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-11">11. 返回值、错误检查和异常</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-12">12. 编译、链接和 CMake</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#cpp-basic-order">建议学习顺序</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s2">01 怎样使用这份手册</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s3">02 OpenCV 和 C++ 各自负责什么</a></div></li><li><details data-toc-id="s4"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s4">03 环境搭建和第一个工程</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-build">补充 为什么这个小程序也要编译</a></div></li></ul></details></li><li><details data-toc-id="s5"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s5">04 头文件和命名空间</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-namespace">补充 有头文件为什么还要写 cv</a></div></li></ul></details></li><li><details data-toc-id="s6"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s6">05 看懂 C++ 示例需要的语法</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-parameters">补充 参数为什么长得不一样</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-cpp-syntax">补充 括号 点号 容器和循环</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s7">06 Mat 图片容器和内存</a></div></li><li><details data-toc-id="s8"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s8">07 颜色 灰度和通道</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-gray">补充 用一个像素理解灰度图</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-read-pixel">补充 怎样知道转换后的精确数值</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s9">08 读写 显示和路径</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s10">09 裁剪 缩放和几何变换</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s11">10 滤波和边缘</a></div></li><li><details data-toc-id="s12"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s12">11 阈值 分割和掩膜</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-threshold">补充 二值化就是给每个格子判一次门槛</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s13">12 腐蚀 膨胀和形态学</a></div></li><li><details data-toc-id="s14"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s14">13 轮廓 画框 面积和中心</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#qa-bound">补充 轮廓和 boundingRect 到底是什么</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s15">14 摄像头 视频和交互</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s16">15 特征 模板 光流和跟踪</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s17">16 相机标定 PnP 和坐标系</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s18">17 DNN 模型部署和其他模块地图</a></div></li><li><details data-toc-id="s19"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="1" href="#s19">18 七个完整实战项目</a></summary><ul><li><details data-toc-id="s20"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s20">项目 1 从画图到轮廓画框</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-one">项目一问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-troubles">项目一常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-selected-qa">项目一 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s21"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s21">项目 2 红色目标检测和中心输出</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-two">项目二问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-two-troubles">项目二常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-two-selected-qa">项目二 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s22"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s22">项目 3 透视矫正平面</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-three">项目三问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-three-troubles">项目三常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-three-selected-qa">项目三 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s23"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s23">项目 4 视频逐帧边缘检测</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-four">项目四问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-four-troubles">项目四常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-four-selected-qa">项目四 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s24"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="true" aria-label="收起下级目录">▾</button><a data-toc-level="2" href="#s24">项目 5 合成 PnP 位姿恢复</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-five">项目五问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-five-troubles">项目五常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-five-selected-qa">项目五 精选提问与回答</a></div></li></ul></details></li><li><details data-toc-id="s25"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="false" aria-label="展开下级目录">▸</button><a data-toc-level="2" href="#s25">项目 6 真实图片基础工具</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-six">项目六问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-six-troubles">项目六常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-six-selected-qa">项目六 精选提问与回答</a></div></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="3" href="#s26">项目公共构建配置</a></div></li><li><details data-toc-id="project-seven"><summary class="toc-row"><button type="button" class="toc-toggle" aria-expanded="false" aria-label="展开下级目录">▸</button><a data-toc-level="2" href="#project-seven">项目 7 摄像头识别 AprilTag</a></summary><ul><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-seven">项目七问答和逐句拆解</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#qa-project-seven-troubles">项目七常见现象和排查顺序</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="4" href="#project-seven-selected-qa">项目七 精选提问与回答</a></div></li></ul></details></li></ul></details></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s27">19 从练习程序到小型工程</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s28">20 调试与性能</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s29">21 常见报错与处理办法</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s30">22 API 速查与新旧写法</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s31">23 项目升级路线和验收清单</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s32">24 学习安排与自测</a></div></li><li><div class="toc-row"><span class="toc-spacer"></span><a data-toc-level="1" href="#s33">25 官方资料与核查边界</a></div></li></ul></nav><main><aside aria-label="阅读说明"><p><strong>作者</strong>　<a href="https://github.com/erkou111">GitHub @erkou111</a>。本手册由 erkou111 编写和维护。<a href="https://github.com/erkou111/OpenCV-study">查看 GitHub 仓库 erkou111/OpenCV-study</a>。</p><p><strong>关于这份手册</strong>　文中的提问、问答和部分代码注释，整理自作者自学 C++ 和 OpenCV 时遇到的疑问与调试记录。相关内容保留了当时容易卡住的地方，方便读者跟着代码一起理解。</p><p><strong>使用目录</strong>　点击左侧目录中的章节标题，即可跳到对应章节。点击标题旁的箭头，可以展开或收起下级目录。</p><p><strong>使用荧光笔</strong></p><ol><li><strong>添加标记</strong>　用鼠标拖选正文中的文字，松开后会出现荧光笔工具栏。点击黄色、绿色、粉色或蓝色色块即可标记。不想标记时，点一下正文空白处取消选中。</li><li><strong>更换颜色</strong>　重新选中已经标记的文字，再点另一种颜色。新颜色只覆盖这次选中的范围。</li><li><strong>清除标记</strong>　重新选中要擦掉的文字，然后点“清除选中”。要清空整本手册的标记，先选中任意一段正文以打开工具栏，再点“清除全部”。这会立即清空本页的所有标记。</li></ol><p>标记保存在当前设备的浏览器中。请用同一浏览器、同一用户配置和同一文件路径重新打开手册。标记不会写入 HTML 或上传到 GitHub，其他读者看不到你的标记。</p><p><strong>旧标记错位时</strong>　用平时阅读的浏览器刷新原路径下的本地 HTML。在手册开头点击“预览旧版标记校准”，再到原来标过的段落检查位置。确认对齐后点“保存校准”。如果仍然错位，点“取消校准预览”，原标记会保留。保存后可以点“撤销校准”，恢复到校准前的标记状态。 校准入口只会在浏览器保存了可校准的旧标记时出现。</p><p id="marker-recovery" hidden><button type="button" id="marker-preview-recovery">预览旧版标记校准</button> <button type="button" id="marker-apply-recovery" hidden>保存校准</button> <button type="button" id="marker-undo-recovery" hidden>撤销校准</button> <span id="marker-recovery-status" role="status"></span></p></aside><div id="manual-content"><p style="font-size:13px;color:#65717c">本地更新标记：目录支持展开收起 一二级加粗</p><h1 id="s1">OpenCV C++ 从零入门与实战手册</h1><p id="manual-introduction">本手册适合正在学习 C++ 和 OpenCV 的初学者。先学会处理一张图片，再学会处理连续的视频，最后接触定位、跟踪和模型部署。无需先学 Python。若你已经学到 C++ 的类，并完成了画图、灰度化、二值化和轮廓描边，可以从第 4 章复习，再进入第 10 章。</p><p>版本说明：正文使用现代 C++ 接口，以 C++17 与 OpenCV 4.x 为基线。示例在本机 OpenCV 4.10.0 编译验证；官方在线 4.x 文档核查时指向 4.13.0。本文不是逐项罗列全部 API 的参考手册，而是覆盖常用模块的学习地图、入门教程和工程速查。可选模块及不同版本的接口需要按本机文档核对。整理日期 2026 年 11 月 17 日。基础问答、项目一讲解与项目二精选问答更新于 2026 年 12 月 3 日。</p><p>本文件是离线 HTML 文档，可在浏览器打开，使用左侧目录和 Ctrl+F 查找；Ctrl+P 可自行打印或另存为 PDF。配套 examples 文件夹含七个完整 C++ 程序。标注“片段”的代码必须放进有变量定义的程序中，不能单独直接运行。</p><h2 id="cpp-knowledge-map">C++ 基础 使用 OpenCV 最常见的知识</h2><p>这一章放在 OpenCV 内容前面，先认识读代码最常遇到的 C++ 工具。OpenCV 提供图像处理功能；C++ 负责保存数据、组织步骤、循环处理结果和检查错误。</p><h3 id="cpp-basic-1">1. 变量和数据类型</h3><p>变量像有名字的储物格，类型说明里面装什么。OpenCV 常用 cv::Mat 存图片，int 存坐标或阈值，double/float 存小数，bool 存成败，std::string 存路径或文字。</p><div class="code-wrap"><span class="language">C++</span><button class="copy" type="button">复制代码</button><pre><code>int frameCount = 0;
 double elapsedMs = 12.5;
 bool isReady = true;
 std::string fileName = &quot;photo.jpg&quot;;
@@ -199,7 +199,7 @@ cv::Mat blob = cv::dnn::blobFromImage(image, 1.0/255.0,
     cv::Size(640,640), cv::Scalar(), true, false);
 net.setInput(blob);
 std::vector&lt;cv::Mat&gt; outputs;
-net.forward(outputs, net.getUnconnectedOutLayersNames());</code></pre></div><p>上例直接缩放为 640×640。需要 letterbox 的模型必须按要求补边，后处理把坐标逆变换回原图。必须核对 RGB/BGR、归一化、均值、布局、输出张量维度、类别分数定义及是否已包含 NMS。不同 YOLO 导出不能套用同一个解析循环。NMSBoxes 可消除部分重叠候选框，但阈值要用验证数据调。</p><p>CUDA 不会因为安装了显卡就自动启用。需要兼容的 OpenCV 构建、驱动、依赖、算子和后端；CPU 基线跑通后再优化。UMat、CUDA 和 G-API 是不同技术路径，不是给 Mat 改个名字就必然提速。</p><div class="table-wrap"><table><thead><tr><th>模块或领域</th><th>解决的问题</th><th>学习时机</th></tr></thead><tbody><tr><td>core</td><td>数组 矩阵 统计 FileStorage 随机数</td><td>必学</td></tr><tr><td>imgproc</td><td>颜色 分割 滤波 形态学 几何</td><td>必学</td></tr><tr><td>imgcodecs highgui videoio</td><td>输入输出与简单交互</td><td>必学</td></tr><tr><td>features2d flann</td><td>局部特征和高效匹配</td><td>按任务</td></tr><tr><td>calib3d</td><td>标定 位姿 双目几何</td><td>定位前必学</td></tr><tr><td>video</td><td>光流 背景减除 状态估计</td><td>时序任务</td></tr><tr><td>dnn</td><td>网络推理</td><td>需要模型时</td></tr><tr><td>ml</td><td>SVM KNN 聚类等传统机器学习</td><td>选学</td></tr><tr><td>photo</td><td>去噪 修复 HDR 等</td><td>选学</td></tr><tr><td>stitching</td><td>拼接全景</td><td>选学</td></tr><tr><td>objdetect</td><td>检测及标记相关工具</td><td>按版本和任务</td></tr><tr><td>cuda gapi</td><td>加速与流水线组织</td><td>测量瓶颈后</td></tr><tr><td>opencv_contrib</td><td>额外算法集合</td><td>先确认模块是否安装</td></tr></tbody></table></div><p>本地图不是 OpenCV 所有可选模块的穷举。还可查 ximgproc、optflow、tracking、freetype 等扩展。OpenCV 不替代飞控、ROS2、串口协议、机器人决策或完整 SLAM 系统，它可能成为这些系统的一个组件。</p><h2 id="s19">18 六个完整实战项目</h2><p>下面六个项目的全文代码同时保存在 examples 文件夹。前五个用于串起学习流程，第六个练习真实文件读取。所有程序均不需要 Python。先从 examples 目录构建，以下命令的结果都保存在 build 工作目录。</p><div class="code-wrap"><span class="language">bash</span><button class="copy" type="button">复制代码</button><pre><code>cd examples
+net.forward(outputs, net.getUnconnectedOutLayersNames());</code></pre></div><p>上例直接缩放为 640×640。需要 letterbox 的模型必须按要求补边，后处理把坐标逆变换回原图。必须核对 RGB/BGR、归一化、均值、布局、输出张量维度、类别分数定义及是否已包含 NMS。不同 YOLO 导出不能套用同一个解析循环。NMSBoxes 可消除部分重叠候选框，但阈值要用验证数据调。</p><p>CUDA 不会因为安装了显卡就自动启用。需要兼容的 OpenCV 构建、驱动、依赖、算子和后端；CPU 基线跑通后再优化。UMat、CUDA 和 G-API 是不同技术路径，不是给 Mat 改个名字就必然提速。</p><div class="table-wrap"><table><thead><tr><th>模块或领域</th><th>解决的问题</th><th>学习时机</th></tr></thead><tbody><tr><td>core</td><td>数组 矩阵 统计 FileStorage 随机数</td><td>必学</td></tr><tr><td>imgproc</td><td>颜色 分割 滤波 形态学 几何</td><td>必学</td></tr><tr><td>imgcodecs highgui videoio</td><td>输入输出与简单交互</td><td>必学</td></tr><tr><td>features2d flann</td><td>局部特征和高效匹配</td><td>按任务</td></tr><tr><td>calib3d</td><td>标定 位姿 双目几何</td><td>定位前必学</td></tr><tr><td>video</td><td>光流 背景减除 状态估计</td><td>时序任务</td></tr><tr><td>dnn</td><td>网络推理</td><td>需要模型时</td></tr><tr><td>ml</td><td>SVM KNN 聚类等传统机器学习</td><td>选学</td></tr><tr><td>photo</td><td>去噪 修复 HDR 等</td><td>选学</td></tr><tr><td>stitching</td><td>拼接全景</td><td>选学</td></tr><tr><td>objdetect</td><td>检测及标记相关工具</td><td>按版本和任务</td></tr><tr><td>cuda gapi</td><td>加速与流水线组织</td><td>测量瓶颈后</td></tr><tr><td>opencv_contrib</td><td>额外算法集合</td><td>先确认模块是否安装</td></tr></tbody></table></div><p>本地图不是 OpenCV 所有可选模块的穷举。还可查 ximgproc、optflow、tracking、freetype 等扩展。OpenCV 不替代飞控、ROS2、串口协议、机器人决策或完整 SLAM 系统，它可能成为这些系统的一个组件。</p><h2 id="s19">18 七个完整实战项目</h2><p>下面六个项目的全文代码同时保存在 examples 文件夹。前五个用于串起学习流程，第六个练习真实文件读取。所有程序均不需要 Python。先从 examples 目录构建，以下命令的结果都保存在 build 工作目录。</p><div class="code-wrap"><span class="language">bash</span><button class="copy" type="button">复制代码</button><pre><code>cd examples
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel 2
 cd build
@@ -572,6 +572,124 @@ set_tests_properties(image_tools PROPERTIES DEPENDS 01_basics)</code></pre></div
 <p><strong><code>GaussianBlur</code> 里的 <code>1.2</code> 是什么？</strong> 它是高斯标准差。固定 <code>{5,5}</code> 时，标准差小，离中心较远的像素权重更低。标准差增大，远一点的像素分到的权重更多，模糊通常更明显。这里只有一个标准差参数，所以水平和竖直都用 <code>1.2</code>。</p>
 <p><strong>为什么有两个 <code>foreach</code>？</strong> 第一个循环负责生成程序，第二个循环负责登记测试。项目六的测试需要额外传入 <code>scene.png</code>，所以写在第二个循环外面。</p>
 <p><strong>头文件已经找到了，为什么还要链接？</strong> 头文件提供函数声明，告诉编译器这个函数叫什么、接收哪些参数。链接阶段还要找到函数真正的实现，所以 CMake 还要指定 <code>target_link_libraries</code>。</p>
+</section><section id="project-seven-notes" aria-label="项目七学习笔记"><h2 id="project-seven">项目 7 摄像头识别 AprilTag</h2>
+<p>用电脑摄像头识别手机屏幕上的方形标签。程序先生成 <code>tag36h11</code> 码族中编号为 2 的标签，再逐帧检测摄像头画面。识别到这张练习标签时，窗口会画出边框并显示 <code>ID: 2</code>。</p>
+<p>从仓库根目录运行以下命令，将示例编译到 <code>build</code>。生成的 <code>tag2.png</code> 保存在当前目录。</p>
+<div class="code-wrap"><span class="language">bash</span><button class="copy" type="button">复制代码</button><pre><code>cmake -S examples -B build
+cmake --build build --target 07_apriltag
+./build/07_apriltag make</code></pre></div>
+<ol><li>将 <code>tag2.png</code> 传到手机，全屏打开。保留四周白边，图像保持正方形，并让手机屏幕亮度适中。</li><li>运行 <code>./build/07_apriltag</code> 打开 0 号摄像头。使用另一台摄像头时，可试 <code>./build/07_apriltag 1</code>。</li><li>让标签完整进入画面，稍微调整距离和角度，看到边框和 <code>ID: 2</code> 后即可。按 Esc 退出。</li></ol>
+<p>构建项目七时，OpenCV 4.7 以前需要带 <code>aruco</code> 模块的开发库。OpenCV 4.7 及以后使用 <code>objdetect</code> 中的 ArUco 接口。配套 <code>examples/CMakeLists.txt</code> 会选择对应模块。缺少该模块时会提示跳过项目七。</p>
+<div class="code-wrap"><span class="language">cpp</span><button class="copy" type="button">复制代码</button><pre><code>#include &lt;opencv2/core/version.hpp&gt;
+#include &lt;opencv2/highgui.hpp&gt;
+#include &lt;opencv2/imgcodecs.hpp&gt;
+#include &lt;opencv2/imgproc.hpp&gt;
+#include &lt;opencv2/videoio.hpp&gt;
+
+#if CV_VERSION_MAJOR == 4 &amp;&amp; CV_VERSION_MINOR &lt; 7
+#include &lt;opencv2/aruco.hpp&gt;
+#else
+#include &lt;opencv2/objdetect/aruco_detector.hpp&gt;
+#endif
+
+#include &lt;exception&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+int main(int argc, char** argv) {
+    constexpr int tagId = 2;
+    try {
+        if (argc &gt; 2) {
+            std::cerr &lt;&lt; &quot;Usage: 07_apriltag [make | camera-index]\n&quot;;
+            return 1;
+        }
+        const std::string command = argc == 2 ? argv[1] : &quot;&quot;;
+        const auto dictionary =
+            cv::aruco::getPredefinedDictionary(cv::aruco::DICT_APRILTAG_36h11);
+
+        if (command == &quot;make&quot;) {
+            cv::Mat tag;
+#if CV_VERSION_MAJOR == 4 &amp;&amp; CV_VERSION_MINOR &lt; 7
+            cv::aruco::drawMarker(dictionary, tagId, 400, tag);
+#else
+            cv::aruco::generateImageMarker(dictionary, tagId, 400, tag);
+#endif
+            cv::Mat printable;
+            cv::copyMakeBorder(tag, printable, 80, 80, 80, 80,
+                               cv::BORDER_CONSTANT, cv::Scalar(255));
+            if (!cv::imwrite(&quot;tag2.png&quot;, printable)) {
+                std::cerr &lt;&lt; &quot;Could not save tag2.png\n&quot;;
+                return 1;
+            }
+            std::cout &lt;&lt; &quot;Saved tag2.png\n&quot;;
+            return 0;
+        }
+
+        int cameraIndex = 0;
+        if (argc == 2) {
+            std::size_t parsed = 0;
+            cameraIndex = std::stoi(command, &amp;parsed);
+            if (parsed != command.size() || cameraIndex &lt; 0) {
+                std::cerr &lt;&lt; &quot;Usage: 07_apriltag [make | camera-index]\n&quot;;
+                return 1;
+            }
+        }
+        cv::VideoCapture camera(cameraIndex);
+        if (!camera.isOpened()) {
+            std::cerr &lt;&lt; &quot;Could not open camera &quot; &lt;&lt; cameraIndex &lt;&lt; &#x27;\n&#x27;;
+            return 1;
+        }
+#if CV_VERSION_MAJOR &gt; 4 || CV_VERSION_MINOR &gt;= 7
+        const cv::aruco::ArucoDetector detector(dictionary);
+#endif
+
+        cv::Mat frame;
+        while (camera.read(frame) &amp;&amp; !frame.empty()) {
+            std::vector&lt;int&gt; ids;
+            std::vector&lt;std::vector&lt;cv::Point2f&gt;&gt; corners;
+#if CV_VERSION_MAJOR == 4 &amp;&amp; CV_VERSION_MINOR &lt; 7
+            cv::aruco::detectMarkers(frame, dictionary, corners, ids);
+#else
+            detector.detectMarkers(frame, corners, ids);
+#endif
+            std::string status = &quot;No tag&quot;;
+            if (!ids.empty()) {
+                cv::aruco::drawDetectedMarkers(frame, corners, ids);
+                status = &quot;ID: &quot; + std::to_string(ids.front());
+            }
+            cv::putText(frame, status, {15, 35}, cv::FONT_HERSHEY_SIMPLEX,
+                        0.9, {0, 255, 0}, 2);
+            cv::imshow(&quot;AprilTag demo&quot;, frame);
+            if (cv::waitKey(1) == 27) break;
+        }
+        return 0;
+    } catch (const std::exception&amp; error) {
+        std::cerr &lt;&lt; error.what() &lt;&lt; &#x27;\n&#x27;;
+        return 1;
+    }
+}</code></pre></div>
+<h4 id="qa-project-seven">项目七问答和逐句拆解</h4>
+<ol>
+<li>头文件引入摄像头、窗口、图像读写和绘图功能。<code>#if</code> 根据 OpenCV 版本选择头文件和接口，编译器只编译其中一组。</li>
+<li><code>getPredefinedDictionary(DICT_APRILTAG_36h11)</code> 选择练习标签的码族。把字典理解为可以识别的标签图案及其编号。同一张标签的生成和识别应使用同一个码族。</li>
+<li>命令行参数是 <code>make</code> 时，生成一个 400 × 400 像素、编号为 2 的标签。<code>copyMakeBorder</code> 在上下左右各加 80 像素白边，最后保存为 560 × 560 的 <code>tag2.png</code>。</li>
+<li>没有参数就使用 0 号摄像头。传入数字时，<code>stoi</code> 将文字转成编号。<code>isOpened()</code> 检查摄像头是否成功打开。</li>
+<li><code>camera.read(frame)</code> 每次读一帧。<code>detectMarkers</code> 把识别到的标签编号写到 <code>ids</code>，把对应的四个二维像素角点写到 <code>corners</code>。例如 <code>ids[0]</code> 对应 <code>corners[0]</code>。</li>
+<li>检测结果为空时，画面显示 <code>No tag</code>。检测到标签后，<code>drawDetectedMarkers</code> 给每个标签画框，<code>ids.front()</code> 取第一个检测结果的 ID 用于状态文字。</li>
+<li><code>putText</code> 把状态写到画面上，<code>imshow</code> 显示当前帧，<code>waitKey(1)</code> 处理窗口事件并读按键。收到 Esc 的键值 <code>27</code> 时退出循环。异常由最后的 <code>catch</code> 打印。</li>
+</ol>
+<h4 id="qa-project-seven-troubles">项目七常见现象和排查顺序</h4>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>先检查什么</th></tr></thead><tbody>
+<tr><td>构建时提示跳过 <code>07_apriltag</code></td><td>查看 CMake 输出缺少哪个模块，再检查当前 OpenCV 开发库是否包含该模块。Ubuntu 的 OpenCV 4.5 系列通常由 <code>libopencv-contrib-dev</code> 提供 ArUco。</td></tr>
+<tr><td>提示 <code>Could not open camera</code></td><td>先检查摄像头权限和连接情况，关闭占用摄像头的软件，再尝试 <code>0</code> 或 <code>1</code>。</td></tr>
+<tr><td>窗口一直显示 <code>No tag</code></td><td>先打开程序自己生成的 <code>tag2.png</code>，确认白边和四个角都在画面里。再调整距离、倾斜角度和屏幕反光，让黑白格在电脑画面中清晰可见。</td></tr>
+<tr><td>画面显示了其他 ID</td><td>先只对准 <code>tag2.png</code> 一张。检测到多个标签时，状态栏显示检测列表里的第一个 ID，可以对照每个标签旁边的边框和编号。</td></tr>
+</tbody></table></div>
+<h4 id="project-seven-selected-qa">项目七 精选提问与回答</h4>
+<p><strong>为什么要留白边？</strong> 白边让摄像头更容易区分标签的黑色外框与屏幕或背景。手机显示时，把白边一起保留。</p>
+<p><strong>为什么同一个检测结果有 ID 和角点？</strong> ID 回答“是哪张标签”，四个角点回答“它在图像里哪里”。这个实验用角点在画面中画框。</p>
+<p><strong>为什么代码里有两套检测写法？</strong> 较早的 OpenCV 4.x 使用 <code>cv::aruco::detectMarkers</code>，较新的版本使用 <code>ArucoDetector::detectMarkers</code>。两套调用在本例都返回编号和对应角点。<a href="https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html">OpenCV 官方接口教程</a></p>
 </section><h2 id="s27">19 从练习程序到小型工程</h2><p>进阶。先能在单文件里解释每一步，再拆文件。常见结构：main.cpp 负责参数与输入；detector.hpp 声明接口；detector.cpp 实现处理；config.yml 保存阈值；output 保存结果。不要一上来就堆很多抽象类。</p><div class="code-wrap"><span class="language">cpp</span><button class="copy" type="button">复制代码</button><pre><code>// 接口片段，放在头文件，具体实现另写
 struct Detection {
     cv::Rect box;
@@ -600,15 +718,23 @@ const markerColors = new Set([
 ]);
 const markerRecoveryKey = markerStorageKey + ':before-intro-recovery';
 const markerText = markerContent.textContent;
-const markerLayout = 'with-project-six-notes';
-const projectSixNotes = document.querySelector('#project-six-notes');
-const beforeProjectSixNotes = document.createRange();
-beforeProjectSixNotes.selectNodeContents(markerContent);
-beforeProjectSixNotes.setEndBefore(projectSixNotes);
-const projectSixOffset = beforeProjectSixNotes.toString().length;
-const projectSixLength = projectSixNotes.textContent.length;
-const previousMarkerText = markerText.slice(0, projectSixOffset) +
-  markerText.slice(projectSixOffset + projectSixLength);
+const markerLayout = 'with-project-seven';
+const markerAdditions = ['project-six-notes', 'project-seven-notes'].map(id => {
+  const section = document.getElementById(id);
+  const before = document.createRange();
+  before.selectNodeContents(markerContent);
+  before.setEndBefore(section);
+  return {offset:before.toString().length, length:section.textContent.length};
+});
+const markerLayouts = new Map([
+  [undefined, markerAdditions],
+  ['with-project-six-notes', markerAdditions.slice(1)]
+].map(([layout, additions]) => {
+  let previousText = markerText;
+  for (const {offset, length} of [...additions].reverse())
+    previousText = previousText.slice(0, offset) + previousText.slice(offset + length);
+  return [layout, {previousText, additions}];
+}));
 let markerRanges = [];
 let unmatchedMarkerRanges = [];
 let markerRecoveryPreview = null;
@@ -638,30 +764,34 @@ function locateMarker(mark) {
   return found === -1 ? null : {...mark,start:found,end:found + mark.quote.length};
 }
 function locateStoredMarkers(mark) {
-  if (mark.layout === markerLayout) {
+  const previous = markerLayouts.get(mark.layout);
+  if (!previous || (mark.quote && (
+    previous.previousText.slice(mark.start, mark.end) !== mark.quote ||
+    previous.previousText.slice(Math.max(0, mark.start - 20), mark.start) !== mark.before ||
+    previous.previousText.slice(mark.end, mark.end + 20) !== mark.after
+  ))) {
     const located = locateMarker(mark);
     return located ? [located] : [];
   }
 
-  // 旧版位置不含项目六新增的学习笔记。跨过插入点的标记拆成两段。
-  if (mark.quote && (
-    previousMarkerText.slice(mark.start, mark.end) !== mark.quote ||
-    previousMarkerText.slice(Math.max(0, mark.start - 20), mark.start) !== mark.before ||
-    previousMarkerText.slice(mark.end, mark.end + 20) !== mark.after
-  )) {
-    const located = locateMarker(mark);
-    return located ? [located] : [];
-  }
-
+  // 跨过新增章节的旧标记分段，原本没标过的新内容不会被涂色。
   const parts = [];
-  if (mark.start < projectSixOffset) {
-    parts.push({start:mark.start,end:Math.min(projectSixOffset, mark.end),color:mark.color,layout:markerLayout});
+  let start = mark.start;
+  let added = 0;
+  const addPart = end => {
+    if (end <= start) return;
+    const part = {start:start + added, end:end + added, color:mark.color, layout:markerLayout};
+    parts.push(mark.quote ? withMarkerText(part) : part);
+    start = end;
+  };
+  for (const {offset, length} of previous.additions) {
+    const oldOffset = offset - added;
+    if (mark.end <= oldOffset) break;
+    addPart(oldOffset);
+    added += length;
   }
-  if (mark.end > projectSixOffset) {
-    parts.push({start:Math.max(projectSixOffset, mark.start) + projectSixLength,
-      end:mark.end + projectSixLength,color:mark.color,layout:markerLayout});
-  }
-  return mark.quote ? parts.map(withMarkerText) : parts;
+  addPart(mark.end);
+  return parts;
 }
 
 try {

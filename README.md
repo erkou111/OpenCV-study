@@ -24,7 +24,7 @@
 
 ## 配套示例
 
-`examples/` 包含六个独立的 C++17 示例程序。请分别构建和运行；不要将多个含有 `main()` 的示例合并成一个可执行程序。
+`examples/` 包含七个独立的 C++17 示例程序。每个示例有自己的 `main()`，CMake 会为它们分别生成可执行程序。
 
 依赖：CMake 3.16 或更高版本、支持 C++17 的编译器、OpenCV 4.x（需要 core、imgproc、imgcodecs、videoio、highgui、calib3d 模块）。
 
@@ -35,6 +35,12 @@ cmake --build build --parallel 2
 ```
 
 部分示例会打开图形窗口；视频示例需要摄像头或视频文件。详细说明请看 `使用说明.txt`，验证范围请看 `验证记录.txt`。
+
+### 项目七：摄像头识别 AprilTag
+
+完成上面的构建后，在 `examples` 目录运行 `./build/07_apriltag make` 生成 `tag2.png`。把图片传到手机并保留白边，再运行 `./build/07_apriltag`，让电脑摄像头对着手机上的标签。检测到这张标签后，窗口会显示边框和 `ID: 2`，按 Esc 退出。
+
+项目七需要 OpenCV 的标记检测模块。4.7 以前需要 `aruco`，4.7 及以后需要 `objdetect`。缺少对应模块时，CMake 会跳过项目七并显示提示。
 
 ## 内容说明
 

@@ -1,5 +1,5 @@
 先打开 OpenCV_C++从零入门与实战手册.html，可离线阅读、复制代码、Ctrl+F 搜索和 Ctrl+P 打印。
-examples 包含 6 个完整 C++ 程序；不要把它们一起编译成一个可执行文件，因为每个程序都有 main。
+examples 包含 7 个独立的 C++ 程序，每个程序有自己的 main。
 构建命令：
 cd examples
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
@@ -7,5 +7,8 @@ cmake --build build --parallel 2
 cd build
 ctest --output-on-failure
 
-04_video 需要摄像头或视频与图形显示环境，按 q 或 Esc 退出；其他示例默认可在无窗口环境执行。
+04_video 需要摄像头或视频与图形显示环境，按 q 或 Esc 退出。
+07_apriltag make 生成 tag2.png，生成图片时可以没有摄像头和窗口。
+把图传到手机后运行 ./07_apriltag 开始摄像头识别，按 Esc 退出。
+OpenCV 4.7 以前需要 aruco，4.7 及以后需要 objdetect。缺少模块时 CMake 会跳过 07_apriltag。
 详细测试结果见 验证记录.txt。
